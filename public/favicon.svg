@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <rect width="64" height="64" rx="14" fill="#080911" />
+  <rect x="2" y="2" width="60" height="60" rx="12" stroke="#9261FF" stroke-opacity="0.45" stroke-width="1.5" />
+  <path d="M16 48V16H24.5L39.5 38V16H48V48H39.5L24.5 26V48H16Z" fill="#F5F3FF" />
+  <path d="M24.5 16L39.5 38V48L24.5 26V16Z" fill="url(#nexaGrad)" />
+  <path d="M12 52H52" stroke="#FF4267" stroke-width="2" stroke-linecap="round" />
+  <defs>
+    <linearGradient id="nexaGrad" x1="24" y1="16" x2="40" y2="48" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#9261FF" />
+      <stop offset="1" stop-color="#FF4267" />
+    </linearGradient>
+  </defs>
+</svg>

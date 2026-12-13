@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" fill="none">
+  <rect width="1200" height="630" fill="#080911" />
+  <defs>
+    <radialGradient id="g1" cx="78%" cy="48%" r="45%">
+      <stop offset="0%" stop-color="#9261FF" stop-opacity="0.32" />
+      <stop offset="55%" stop-color="#FF4267" stop-opacity="0.1" />
+      <stop offset="100%" stop-color="#080911" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="strokeGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#9261FF" />
+      <stop offset="100%" stop-color="#FF4267" />
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#g1)" />
+  <g opacity="0.16" stroke="#9261FF" stroke-width="1">
+    <path d="M0 120H1200M0 240H1200M0 360H1200M0 480H1200" />
+    <path d="M200 0V630M400 0V630M600 0V630M800 0V630M1000 0V630" />
+  </g>
+  <g transform="translate(830, 145)">
+    <circle cx="170" cy="170" r="158" stroke="#9261FF" stroke-opacity="0.35" stroke-width="1.5" stroke-dasharray="6 8" />
+    <circle cx="170" cy="170" r="122" stroke="#FF4267" stroke-opacity="0.4" stroke-width="1.5" />
+    <path d="M100 250V90H136L204 192V90H240V250H204L136 148V250H100Z" fill="#F5F3FF" />
+    <path d="M136 90L204 192V250L136 148V90Z" fill="url(#strokeGrad)" />
+  </g>
+  <text x="90" y="185" fill="#9261FF" font-family="monospace" font-size="20" letter-spacing="4">TECHVERSE BY SOC · IPS ACADEMY, INDORE</text>
+  <text x="90" y="285" fill="#F5F3FF" font-family="sans-serif" font-weight="800" font-size="82" letter-spacing="-2">NEXATHON 2026</text>
+  <text x="90" y="345" fill="#B5B0C5" font-family="sans-serif" font-size="28">Enter the next dimension of innovation.</text>
+  <text x="90" y="435" fill="#F5F3FF" font-family="monospace" font-size="22">Grand Finale · 24 December 2026 · 30 Problem Statements</text>
+  <rect x="90" y="485" width="220" height="4" rx="2" fill="url(#strokeGrad)" />
+</svg>

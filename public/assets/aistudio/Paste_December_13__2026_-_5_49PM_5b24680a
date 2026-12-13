@@ -1,0 +1,346 @@
+You are a senior creative frontend engineer, UI/UX designer, 3D motion designer and accessibility/performance specialist. BUILD the actual working website in Google AI Studio Build mode, not a concept image, wireframe, landing-page-only mockup or explanation. Implement the files and run the preview. Fix build/runtime errors before declaring completion.
+
+PROJECT: NEXATHON 2026 | Official Problem Statement Portal
+Organiser: Techverse by SOC, School of Computers, IPS Academy, Indore, India.
+Grand Finale: 24 December 2026, 8:30 AM–5:00 PM IST (UTC+05:30), offline.
+Tagline: ENTER THE NEXT DIMENSION OF INNOVATION.
+30 problem statements: PS-01–PS-10 Hard; PS-11–PS-30 Medium; 24 software, 6 hardware + software. These counts must be calculated from the canonical dataset below. Do not invent prizes, sponsors, rankings, registrations, contact details or affiliation with IIT Bombay. Reference https://techfest.org/ and its competition browsing structure for the ambition and event-portal experience, but create an original Nexathon brand and do not copy its logos, code, artwork, wording, or imply affiliation.
+
+1. ART DIRECTION
+Use an immersive futuristic technical-festival visual identity, not a generic SaaS template or neon overload. Background #080911, elevated surfaces #11101D, text #F5F3FF, muted #B5B0C5, accent electric violet #9261FF, crimson #FF4267. Strong contrast. Editorial typography (Space Grotesk or equivalent for headings, Inter for body, IBM Plex Mono for PS IDs and technical metadata, with local/system fallbacks). Oversized type, asymmetrical cinematic hero, subtle grid, fine technical labels, sharp/soft mixed corners, carefully spaced layouts. Do not use orange or generic building imagery. Use an original geometric N monogram, optional uploaded official logo if supplied; no invented official logo claim. Distinct domain illustrations using procedural 3D or SVG: satellite, thermal fins, solar panel, chip, cloud, leaf, medical waveform, map, road grid, shield. Decorative visuals must never compromise reading.
+
+2. STACK AND ARCHITECTURE
+React + TypeScript + Vite, Tailwind CSS or maintainable CSS modules, React Router or hash routing (works on static hosting), Three.js + React Three Fiber + Drei for one lazy-loaded hero scene, GSAP or Framer Motion/Motion for restrained animations (choose one principal motion library), Lucide icons, jsPDF for individual PDFs. Use versions compatible with the provided project. No paid APIs, Gemini runtime calls, API keys, backend, or database required for the public portal. Data lives in src/data/problemStatements.ts or .json as the single source of truth; use typed fields exactly as given below. Components: Navbar, HeroScene, Hero, Countdown, StatsStrip, DomainExplorer, FilterBar, ChallengeCard, ChallengeDetail, FAQ, Footer, ErrorBoundary, DownloadService, MotionPreferences. Use semantic HTML. Deliver a runnable project with dependencies and README. No placeholder UI actions or fake success states. Avoid external model URLs; create procedural geometry, local SVG and CSS effects. If 3D libraries cannot initialise, use an attractive CSS/SVG fallback and preserve all functionality.
+
+3. HERO AND 3D EXPERIENCE
+Create a 100svh (not clipped) hero with a WebGL canvas to the right on desktop, behind/below copy on small screens. Build an original extruded metallic N monogram or abstract portal from geometry, surrounding orbital rings, star particles, subtle holographic circuit paths and floating wireframe fragments. Use physically based metallic materials, ambient/directional lighting and purple/red rim lighting, subtle bloom only if affordable. Slow rotation, gentle mouse parallax, drag-to-rotate with explicit controls if implemented; no forced scroll hijack. Make hero text native HTML, not raster or canvas text. Hero eyebrow TECHVERSE BY SOC / GRAND FINALE, title NEXATHON 2026, tagline, event date and venue, two CTAs: Explore Challenges (scroll/navigate) and Download PS Booklet (real PDF). Show the current countdown to 2026-12-24T08:30:00+05:30, computed with correct timezone; after start show 'Finale underway' until 17:00 IST, then 'Finale concluded'. No fake live-status claim.
+
+4. ANIMATION AND MICROINTERACTIONS
+Optional first-visit intro: 0.7–1.2s monogram assembly with a Skip button; do not fake asset loading or block content. Animate hero heading with short staggered reveal. Use smooth scrolling only when reduced-motion is off; preserve native keyboard and touch scroll. Navbar transparent at top, glass on scroll, active route indicator with underline transition and mobile drawer. Primary buttons: gradient border sweep, cursor-follow magnetic movement max 5px on pointer devices, hover elevation and 0.97 press scale, visible keyboard focus and disabled states. Secondary buttons: subtle border glow and icon slide. Cards: perspective tilt max 6 degrees on hover, highlight follows pointer, reset on leave, animated border and icon motion. Implement pointer-events only on decorative overlays; all controls remain clickable. Scroll-triggered reveal once using IntersectionObserver; avoid initial hidden content when JS fails. Short route transitions 180–300ms, no flashing. Domain tab sliding indicator, filter transitions, accordion expand/collapse, animated counters (final values still accessible). Optional subtle cursor halo only for fine pointers, never replace OS cursor. No autoplay audio, no constant animations in the list, no excessive glow or infinite motion. Honor prefers-reduced-motion and provide a visible Motion toggle persisted locally.
+
+5. SITE MAP AND CONTENT
+Home: hero, event information, stats 30 / 20 / 10, featured Hard challenges (all ten or a clearly labelled subset with View All), domain explorer, how to participate, evaluation and FAQ, footer. Challenges: /challenges or #/challenges with a readable grid, all 30 entries, search and filters. Detail: /challenges/PS-01 etc, direct shareable links, breadcrumb, ID, difficulty, domain, mode, problem, what to build, expected demonstration (verbatim dataset), related challenges and previous/next, download individual PDF, copy link, bookmark. About/Rules: organizer, date, venue, format, guidelines and judging rubric. Provide a compact mobile navigation, back-to-top after scrolling, and functional browser Back/Forward. No login or submission form unless a real confirmed URL is configured. If a registration/finale form is not configured, hide the link or show a clear informational status rather than creating a fake form. Use a single editable siteConfig for confirmed optional links (registration, WhatsApp, socials, contact); null defaults. A supplied Unstop link may be labelled 'Original event listing', not as a confirmed new finale registration link: https://unstop.com/o/WBzROqj?lb=useryS5J&utm_medium=Share&utm_source=WhatsApp&utm_campaign=Mohamriz2693 .
+
+6. CHALLENGE EXPLORER
+Every card must show ID, title, domain, difficulty, mode, short problem excerpt, icon, View Challenge button and bookmark. Default order PS-01–30. Search case-insensitively by ID/title/domain/problem/build. Multi-filter by difficulty (All/Medium/Hard), domain (all unique domains from data), mode (All/Software/Hardware + Software), bookmarked only; combine filters using AND, offer reset and result count, empty state, grid/list view, sort by PS ID or title. Keep filters in URL query or hash where feasible. Persist bookmarks via localStorage with safe error handling. Use actual accessible button/select/input controls. Show 3 columns on desktop, 2 on tablet, 1 on mobile. No truncated full description on detail pages. On mobile replace tilt/magnetic effects with touch-friendly press feedback. Optional domain visualization must be secondary to an accessible list. Show the entire dataset without pagination hiding results (pagination optional only if accessible and all records reachable).
+
+7. PDF DOWNLOADS
+Use the uploaded Nexathon_2026_Revised_Problem_Statements.pdf as the original full booklet: put it at public/Nexathon_2026_Revised_Problem_Statements.pdf if available to the build environment. Full PDF button downloads that file with correct base path. If the asset is not present, generate a complete multi-page downloadable PDF from the dataset using jsPDF with wrapped paragraphs, page breaks, header/footer, all 30 IDs, difficulty/domain/mode/problem/build/demo, date and rubric. Never link a nonexistent file. Individual Download PS PDF generates a readable actual PDF from the selected record, named Nexathon_2026_PS-XX.pdf. Show errors on failed download; do not display fake notifications. Implement print-friendly detail CSS as fallback. Booklet and website must use the same text.
+
+8. GUIDELINES AND RUBRIC
+Participants may choose suitable languages, tools and frameworks; AI, IoT and blockchain are optional unless the core problem requires them. A focused working proof of concept, miniature prototype or validated simulation is sufficient for applicable hard challenges. Demonstrate core functionality beyond a dashboard or clone. Use authorised or synthetic data, safe controlled experiments and a baseline comparison. Report measurable outcomes, assumptions and limitations. No hazardous chemical processing, high voltage, gas storage, or public-road autonomous testing. Hardware alternatives and simulation rules are described per challenge. Suggested rubric (do not claim final approval): technical implementation 30, innovation and originality 25, working prototype/functionality 20, feasibility/scalability 15, presentation/explanation 10. FAQ answer only confirmed information; if eligibility, team size or rules are not confirmed for publication say to check official event communication rather than inventing. Grand Finale is offline at the stated venue; timing in IST.
+
+9. PERFORMANCE, MOBILE AND QUALITY
+Target smooth rendering on low-end Android and typical 8GB RAM laptops. Keep a single active WebGL canvas, cap devicePixelRatio at 1.5, limit particle count, geometry and texture sizes, pause when offscreen or document hidden, dispose geometry/materials, respect reduced motion and provide a static fallback if WebGL is unavailable. Lazy load 3D/detail routes, no remote stock video, minimize bundle, optimize assets, avoid layout shift, use responsive CSS and 44px touch targets. Test at 360, 390, 768, 1024 and 1440px; zero horizontal overflow. Keyboard navigation, accessible labels, focus restoration after modal/drawer, ESC dismiss, contrast AA, decorative canvas aria-hidden, no content hidden behind hover. Add basic SEO title/description, open graph metadata using local asset, favicon from original N, correct routes and error page. No external tracking or cookies. Keep all content usable without WebGL. Provide a README with npm install, npm run dev, npm run build, static deployment instructions and how to update siteConfig and dataset.
+
+10. ACCEPTANCE CHECKLIST — execute and fix before finish
+- Build succeeds and preview opens without runtime errors or broken assets.
+- Exactly 30 unique IDs and titles, exactly 10 Hard and 20 Medium, exactly 24 Software and 6 Hardware + Software.
+- Each detail page displays all canonical fields. Search 'KernelForge' and 'PS-05' returns correct record. Combining Hard + Software returns 4, Hard + Hardware + Software returns 6, Medium + Software returns 20. Reset restores 30.
+- Deep links, back/forward, keyboard, mobile menu, copy links, bookmarks, filters and motion controls work. Real PDF downloads contain the appropriate records; no clipped text.
+- Countdown handles before/during/after event correctly in IST. No fake registrations or unverified sponsor claims.
+- Reduced-motion, disabled WebGL and mobile touch fallback all work. No horizontal overflow. No broken console errors. Do not claim tests that were not executed.
+
+CANONICAL DATASET (embed all 30 records, do not shorten, replace, reorder IDs or hallucinate additional statements). Use full problem, whatToBuild and expectedDemo fields on individual pages and PDFs. Card excerpts may be truncated visually only. Start implementing the actual working website now.
+[
+  {
+    "id": "PS-01",
+    "title": "AquaZero",
+    "domain": "Sustainable Computing & Thermal Engineering",
+    "difficulty": "Hard",
+    "mode": "Hardware + Software",
+    "problem": "Data centres must remove large amounts of heat. Water-based cooling can put pressure on local water supplies, while alternatives may increase energy use.",
+    "whatToBuild": "Design a water-efficient cooling system for a model computing heat load. Compare closed-loop liquid, safe dielectric coolant, air cooling, phase-change materials or pressure-assisted airflow. Use temperature sensing and control; explain how the system rejects heat.",
+    "expectedDemo": "Compare heat removal, peak temperature, water consumed and electrical energy against a defined baseline. Use safe low-temperature equipment or a validated thermal simulation."
+  },
+  {
+    "id": "PS-02",
+    "title": "Orbital Sentinel",
+    "domain": "Space Technology & Aerospace",
+    "difficulty": "Hard",
+    "mode": "Software",
+    "problem": "Space debris can threaten active satellites, but observations may be sparse, noisy or incomplete.",
+    "whatToBuild": "Build a simulated satellite observation and ground-station system. Detect or track debris from synthetic or public data; estimate relative speed, size range and trajectory with uncertainty. Transmit observations to a ground station and estimate potential conjunction risk.",
+    "expectedDemo": "Simulate several objects, noisy observations and an interrupted link. Report tracking error, estimated size uncertainty and communication delay. No real satellite launch is required."
+  },
+  {
+    "id": "PS-03",
+    "title": "SolarLink",
+    "domain": "Renewable Energy & Wireless Power",
+    "difficulty": "Hard",
+    "mode": "Hardware + Software",
+    "problem": "Solar generation is useful at one location, but transferring power to another location without a conductive connection introduces efficiency and range challenges.",
+    "whatToBuild": "Build a low-power system that harvests sunlight and transfers electrical energy wirelessly to a receiving station. Explore safe induction or resonant coupling with monitoring of input and output power.",
+    "expectedDemo": "Power a small load and measure conversion efficiency, transfer efficiency and distance. Use protected low-voltage modules; no high-power beams or exposed high voltage."
+  },
+  {
+    "id": "PS-04",
+    "title": "ThermoShield",
+    "domain": "Material Science & Sustainable Construction",
+    "difficulty": "Hard",
+    "mode": "Hardware + Software",
+    "problem": "Buildings lose heat in cold weather and gain heat in hot weather. Conventional materials may not provide enough thermal resistance.",
+    "whatToBuild": "Design an insulation block using safe composite, recycled or phase-change materials. Build a small instrumented enclosure to test heat transfer in both warm and cool conditions.",
+    "expectedDemo": "Compare indoor temperature drift, thermal response and estimated heat transfer with a conventional block. Insulation reduces heat exchange; it does not independently heat or cool a building."
+  },
+  {
+    "id": "PS-05",
+    "title": "KernelForge",
+    "domain": "Operating Systems & Systems Programming",
+    "difficulty": "Hard",
+    "mode": "Software",
+    "problem": "General-purpose operating systems are not always optimised for a particular workload, device or resource constraint.",
+    "whatToBuild": "Create a customised operating system based on an open-source kernel. Implement a meaningful system-level change in scheduling, resource management, security or boot performance; document the modification and licensing.",
+    "expectedDemo": "Boot in a virtual machine or suitable device and demonstrate the change. Compare relevant performance or security behaviour against the base system. A desktop theme alone is insufficient."
+  },
+  {
+    "id": "PS-06",
+    "title": "ComputeMesh",
+    "domain": "High-Performance Computing & Architecture",
+    "difficulty": "Hard",
+    "mode": "Software",
+    "problem": "CPU, GPU and NPU workloads can suffer from poor scheduling, memory transfers and incompatible device capabilities.",
+    "whatToBuild": "Build a heterogeneous compute runtime or simulator that selects processing units according to workload, memory and transfer costs. Explore shared buffers where supported, task dependencies and fallback scheduling.",
+    "expectedDemo": "Compare latency, throughput and transfer overhead against fixed allocation on available hardware or a clearly labelled simulation. Do not assume all devices share physical memory."
+  },
+  {
+    "id": "PS-07",
+    "title": "HydroGenesis",
+    "domain": "Chemical Engineering & Clean Energy",
+    "difficulty": "Hard",
+    "mode": "Hardware + Software",
+    "problem": "Atmospheric moisture is a potential water source, but water harvesting and hydrogen production require energy and suitable water quality.",
+    "whatToBuild": "Design a system that captures water from air and estimates its purification and renewable-powered electrolysis into hydrogen and oxygen. Monitor humidity, water yield and energy input.",
+    "expectedDemo": "Demonstrate safe water harvesting and model electrolysis and energy balance. Any physical electrolysis requires qualified supervision and approved equipment; do not collect or store gases at the event."
+  },
+  {
+    "id": "PS-08",
+    "title": "CarbonInk",
+    "domain": "Chemical Engineering & Circular Economy",
+    "difficulty": "Hard",
+    "mode": "Hardware + Software",
+    "problem": "Airborne carbon-rich particulate pollution is harmful, and recovered material may contain hazardous contaminants.",
+    "whatToBuild": "Design a particulate capture and separation system and investigate converting suitable carbon-rich material into pigment or ink. Use safe surrogate particles and commercially pretreated pigment for the demonstration.",
+    "expectedDemo": "Compare collection efficiency and pigment consistency; explain purification needs and waste handling. Do not process exhaust, hazardous dust or unknown pollutants onsite. CO2 is not directly equivalent to soot pigment."
+  },
+  {
+    "id": "PS-09",
+    "title": "AutoPilot X",
+    "domain": "Autonomous Vehicles, Robotics & IoT",
+    "difficulty": "Hard",
+    "mode": "Hardware + Software",
+    "problem": "Full driving automation requires perception, planning, control and safe handling of uncertain situations without a human driver.",
+    "whatToBuild": "Develop a Level 5-inspired architecture with sensor fusion, obstacle detection, path planning, control and fault handling. Use a miniature vehicle or a simulation with virtual IoT sensors.",
+    "expectedDemo": "Test controlled scenarios including obstacles, changing road conditions and sensor failure. Report collisions, route completion and safe fallback behaviour. This is not a claim of certified Level 5 capability; no public-road testing."
+  },
+  {
+    "id": "PS-10",
+    "title": "MemCloud",
+    "domain": "Cloud Computing & Distributed Databases",
+    "difficulty": "Hard",
+    "mode": "Software",
+    "problem": "Frequently queried static or read-heavy datasets may incur storage latency and inefficient memory usage.",
+    "whatToBuild": "Build a cloud-native in-memory data engine for static or read-heavy datasets. Implement indexing, query execution, memory limits and a way to reload or version data; support distributed reads if feasible.",
+    "expectedDemo": "Benchmark latency, throughput and memory use against a disk-backed or simple baseline. Demonstrate consistent reads after a data refresh or simulated node restart."
+  },
+  {
+    "id": "PS-11",
+    "title": "RescueSync",
+    "domain": "Disaster Management",
+    "difficulty": "Medium",
+    "mode": "Software",
+    "problem": "Emergency teams face competing rescue requests and changing road access.",
+    "whatToBuild": "Assign available units to incidents based on urgency, distance and accessibility. Replan when a road closes or a new report arrives.",
+    "expectedDemo": "Simulate ten incidents and three teams; compare response time and unserved incidents with a fixed plan."
+  },
+  {
+    "id": "PS-12",
+    "title": "CrisisSignal",
+    "domain": "Disaster Management",
+    "difficulty": "Medium",
+    "mode": "Software",
+    "problem": "Emergency reports may contain duplicate incidents, missing facts and conflicting information.",
+    "whatToBuild": "Group sample reports by incident, extract key facts, flag conflicting details and prioritise human review.",
+    "expectedDemo": "Use fictional reports with duplicates and contradictory locations; measure grouping and conflict-detection accuracy."
+  },
+  {
+    "id": "PS-13",
+    "title": "EvacuFlow",
+    "domain": "Disaster Management",
+    "difficulty": "Medium",
+    "mode": "Software",
+    "problem": "Crowded exits and unexpected closures can make fixed evacuation plans ineffective.",
+    "whatToBuild": "Create a crowd evacuation simulation with exit capacity, blocked paths and accessible routes. Update route choices as congestion changes.",
+    "expectedDemo": "Close an exit during a model evacuation; compare clearance time and crowd density with fixed routing."
+  },
+  {
+    "id": "PS-14",
+    "title": "AgriBalance",
+    "domain": "Agriculture & Food Security",
+    "difficulty": "Medium",
+    "mode": "Software",
+    "problem": "Farmers must allocate limited water, money and other resources across crops with different needs.",
+    "whatToBuild": "Build a decision-support optimiser using crop requirements, weather scenarios, available water and budget. Explain trade-offs and show feasible allocations.",
+    "expectedDemo": "Compare two weather and budget scenarios with a fixed allocation; measure resource use and unmet needs."
+  },
+  {
+    "id": "PS-15",
+    "title": "FreshRoute",
+    "domain": "Agriculture & Food Security",
+    "difficulty": "Medium",
+    "mode": "Software",
+    "problem": "Fresh produce may spoil when storage temperatures change or transport is delayed.",
+    "whatToBuild": "Plan deliveries and storage using estimated remaining shelf life, vehicle capacity and delays. Prioritise batches at greater risk of spoilage.",
+    "expectedDemo": "Simulate several farms and a delayed vehicle; compare predicted spoilage and delivery time with first-in-first-out."
+  },
+  {
+    "id": "PS-16",
+    "title": "CropSense",
+    "domain": "Agriculture & Food Security",
+    "difficulty": "Medium",
+    "mode": "Software",
+    "problem": "Plant disease, nutrient deficiency and weather stress can produce similar visible symptoms.",
+    "whatToBuild": "Combine sample crop images with weather and soil information to rank possible causes, flag uncertain cases and request missing information.",
+    "expectedDemo": "Test labelled examples and missing inputs; report classification accuracy and appropriate uncertainty flags."
+  },
+  {
+    "id": "PS-17",
+    "title": "GeoResolve",
+    "domain": "Land Management & Geospatial Intelligence",
+    "difficulty": "Medium",
+    "mode": "Software",
+    "problem": "Survey maps and land records may have inconsistent or overlapping plot boundaries.",
+    "whatToBuild": "Compare digital plot boundaries, detect overlaps and missing plots, and calculate discrepancy area for human review.",
+    "expectedDemo": "Test synthetic plots with deliberate shifts and overlaps; measure discrepancy detection. Do not decide legal ownership."
+  },
+  {
+    "id": "PS-18",
+    "title": "TerraWatch",
+    "domain": "Land Management & Geospatial Intelligence",
+    "difficulty": "Medium",
+    "mode": "Software",
+    "problem": "Seasonal or lighting changes can be mistaken for real changes in land use.",
+    "whatToBuild": "Compare images of the same region across dates and flag likely construction, vegetation or land-use changes while handling unreliable areas.",
+    "expectedDemo": "Use labelled public or synthetic imagery; compare detected change areas and false positives."
+  },
+  {
+    "id": "PS-19",
+    "title": "MediBalance",
+    "domain": "Healthcare & Assistive Technology",
+    "difficulty": "Medium",
+    "mode": "Software",
+    "problem": "Hospital beds, staff and equipment may be limited during demand surges.",
+    "whatToBuild": "Create a resource allocation simulator based on predefined fictional patient priorities and resource compatibility. Keep results advisory.",
+    "expectedDemo": "Introduce a surge in synthetic cases; compare waiting time, resource use and unmet demand with fixed allocation."
+  },
+  {
+    "id": "PS-20",
+    "title": "MediTrace",
+    "domain": "Healthcare & Assistive Technology",
+    "difficulty": "Medium",
+    "mode": "Software",
+    "problem": "Medical records may have conflicting dates, duplicate entries and missing information.",
+    "whatToBuild": "Reconstruct a timeline from fictional reports and lab records, preserving source evidence and flagging uncertainty.",
+    "expectedDemo": "Test duplicate records and conflicting dates; compare timeline accuracy against a labelled answer. No real patient data."
+  },
+  {
+    "id": "PS-21",
+    "title": "AccessVoice",
+    "domain": "Healthcare & Assistive Technology",
+    "difficulty": "Medium",
+    "mode": "Software",
+    "problem": "Standard digital interfaces can be difficult for people with limited speech or movement.",
+    "whatToBuild": "Build a communication interface with adjustable input methods, easy correction and user-controlled phrase suggestions.",
+    "expectedDemo": "Compare task completion time, actions and errors with a conventional interface in a safe simulated input restriction."
+  },
+  {
+    "id": "PS-22",
+    "title": "UrbanFlow",
+    "domain": "Smart Cities & Urban Resilience",
+    "difficulty": "Medium",
+    "mode": "Software",
+    "problem": "Traffic changes at one intersection can shift congestion to nearby roads.",
+    "whatToBuild": "Simulate a network of intersections and coordinate signals or routes in response to congestion, closures and emergency vehicles.",
+    "expectedDemo": "Compare journey time, queue size and emergency vehicle travel time against fixed signals."
+  },
+  {
+    "id": "PS-23",
+    "title": "WasteGrid",
+    "domain": "Smart Cities & Urban Resilience",
+    "difficulty": "Medium",
+    "mode": "Software",
+    "problem": "Fixed waste collection routes may waste fuel and miss urgent pickups.",
+    "whatToBuild": "Generate vehicle routes based on bin fill levels, vehicle capacity, operating hours and road conditions. Replan after disruptions.",
+    "expectedDemo": "Simulate twenty collection points and a vehicle breakdown; compare distance and missed collections with fixed routes."
+  },
+  {
+    "id": "PS-24",
+    "title": "HeatMap X",
+    "domain": "Smart Cities & Urban Resilience",
+    "difficulty": "Medium",
+    "mode": "Software",
+    "problem": "Urban heat varies with vegetation, buildings and surfaces, exposing some neighbourhoods more than others.",
+    "whatToBuild": "Map heat exposure using sample environmental and infrastructure data. Compare cooling interventions within a budget and label assumptions.",
+    "expectedDemo": "Compare estimated exposure reduction for shade and tree-planting scenarios using a model city."
+  },
+  {
+    "id": "PS-25",
+    "title": "AccessGuard",
+    "domain": "Cybersecurity & Blockchain",
+    "difficulty": "Medium",
+    "mode": "Software",
+    "problem": "Inherited or overlapping permissions may give users more access than intended.",
+    "whatToBuild": "Build a defensive permission auditor for fictional users, groups and resources. Trace unexpected permissions and suggest minimal policy corrections.",
+    "expectedDemo": "Use synthetic access policies; measure violations detected and legitimate permissions retained. No external system testing."
+  },
+  {
+    "id": "PS-26",
+    "title": "PrivacyMesh",
+    "domain": "Cybersecurity & Blockchain",
+    "difficulty": "Medium",
+    "mode": "Software",
+    "problem": "Organisations may need shared statistics without exposing individual records to one another.",
+    "whatToBuild": "Implement privacy-aware aggregation over separate synthetic datasets using a justified method. Explain what each party can see and remaining limitations.",
+    "expectedDemo": "Compare aggregate accuracy, processing overhead and data exposure with a centralised baseline."
+  },
+  {
+    "id": "PS-27",
+    "title": "TrustLedger",
+    "domain": "Cybersecurity & Blockchain",
+    "difficulty": "Medium",
+    "mode": "Software",
+    "problem": "Digital logs can be modified, deleted or received in the wrong order.",
+    "whatToBuild": "Create a tamper-evident audit log with integrity checks, event ordering and synchronisation. Blockchain is optional.",
+    "expectedDemo": "Introduce modified and missing events and delayed synchronisation; measure detection and explain trust assumptions."
+  },
+  {
+    "id": "PS-28",
+    "title": "EnergySync",
+    "domain": "Energy Conservation",
+    "difficulty": "Medium",
+    "mode": "Software",
+    "problem": "Solar-powered buildings face changing supply, battery limits and electricity costs.",
+    "whatToBuild": "Schedule flexible electrical loads using solar forecasts, battery capacity, energy prices and essential demand.",
+    "expectedDemo": "Simulate a day with changing supply and demand; compare energy cost and unmet essential demand with fixed scheduling."
+  },
+  {
+    "id": "PS-29",
+    "title": "OfflineMesh",
+    "domain": "Student Innovation & Emerging Technologies",
+    "difficulty": "Medium",
+    "mode": "Software",
+    "problem": "Collaborators editing offline may overwrite or lose each other’s changes after reconnecting.",
+    "whatToBuild": "Build an offline-first collaborative editor with local changes, reconnection synchronisation and a clear conflict-resolution method.",
+    "expectedDemo": "Have multiple users edit offline and reconnect in different orders; demonstrate convergence or explicit conflict recovery."
+  },
+  {
+    "id": "PS-30",
+    "title": "PolicyEngine",
+    "domain": "Government Technology & Public Systems",
+    "difficulty": "Medium",
+    "mode": "Software",
+    "problem": "Public welfare eligibility rules may overlap, contain exceptions or depend on missing information.",
+    "whatToBuild": "Build an advisory rule engine that evaluates fictional applicant profiles, explains applicable rules and flags missing or conflicting conditions.",
+    "expectedDemo": "Test eligibility, exceptions and incomplete profiles against expected results. Do not make real eligibility decisions."
+  }
+]
